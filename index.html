@@ -5,39 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mercado Equitice - Delivery</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:#f1f5f9;color:#0f172a;padding-bottom:95px}
-header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:16px;position:sticky;top:0;z-index:20;box-shadow:0 4px 12px rgba(15,23,42,.2)}
+header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:16px;position:sticky;top:0;z-index:20}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .status{background:#22c55e;color:#fff;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
-.search{width:100%;padding:11px 14px;border-radius:10px;border:none;font-size:14px;outline:none}
+.search{width:100%;padding:11px;border-radius:10px;border:none;font-size:14px;outline:none}
 .banner{max-width:600px;margin:12px auto 0;padding:0 16px}
-.banner-box{background:linear-gradient(90deg,#f97316,#ea580c);color:#fff;padding:13px 16px;border-radius:14px;display:flex;justify-content:space-between;align-items:center}
+.banner-box{background:linear-gradient(90deg,#f97316,#ea580c);color:#fff;padding:12px 16px;border-radius:14px;display:flex;justify-content:space-between;align-items:center}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:600px;margin:auto;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .cat{padding:8px 14px;border-radius:20px;border:1px solid #cbd5e1;background:#fff;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
 .cat.active{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px;max-width:600px;margin:auto}
-.card{background:#fff;border-radius:16px;padding:13px;border:1px solid #e2e8f0;box-shadow:0 2px 6px rgba(15,23,42,.04);display:flex;flex-direction:column;justify-content:space-between;position:relative}
-.tag{position:absolute;top:10px;left:10px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px}
-.ico{font-size:40px;text-align:center;margin:10px 0 6px}
-.name{font-size:13.5px;font-weight:700;line-height:1.25}
-.unit{font-size:11px;color:#64748b;margin:2px 0 6px}
+.card{background:#fff;border-radius:14px;padding:12px;border:1px solid #e2e8f0;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.tag{position:absolute;top:8px;left:8px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px}
+.ico{font-size:38px;text-align:center;margin:8px 0 4px}
+.name{font-size:13.5px;font-weight:700}
+.unit{font-size:11px;color:#64748b;margin:2px 0 4px}
 .old{font-size:11px;color:#94a3b8;text-decoration:line-through}
-.price{font-size:17px;font-weight:800;color:#1e3a8a;margin-bottom:9px}
-.btn{width:100%;padding:9px;background:#f97316;color:#fff;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer}
-.bar{position:fixed;bottom:0;left:0;right:0;background:#0f172a;color:#fff;padding:16px 20px;display:none;justify-content:space-between;align-items:center;font-weight:700;z-index:30;cursor:pointer}
+.price{font-size:17px;font-weight:800;color:#1e3a8a;margin-bottom:8px}
+.btn{width:100%;padding:9px;background:#f97316;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#0f172a;color:#fff;padding:16px 20px;display:none;justify-content:space-between;font-weight:700;z-index:30;cursor:pointer}
 .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.7);z-index:40;align-items:flex-end}
-.box{background:#fff;width:100%;max-width:600px;margin:auto;border-radius:22px 22px 0 0;padding:20px;max-height:92vh;overflow-y:auto}
-.item-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
+.box{background:#fff;width:100%;max-width:600px;margin:auto;border-radius:20px 20px 0 0;padding:20px;max-height:92vh;overflow-y:auto}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
 .qbtn{width:28px;height:28px;border-radius:6px;border:1px solid #cbd5e1;background:#f8fafc;font-weight:700}
-.f{width:100%;padding:11px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px;margin-bottom:8px}
-.wpp{width:100%;padding:15px;background:#16a34a;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;margin-top:10px;cursor:pointer}
-footer{text-align:center;padding:22px 16px;color:#64748b;font-size:12px}
+.f{width:100%;padding:10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;margin-bottom:8px}
+.wpp{width:100%;padding:14px;background:#16a34a;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:800;margin-top:10px;cursor:pointer}
+footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
   <div class="top">
     <div><h2 style="font-size:19px">🛒 Mercado Equitice</h2><small style="color:#cbd5e1">Entrega rápida em Sorocaba</small></div>
@@ -45,9 +44,7 @@ footer{text-align:center;padding:22px 16px;color:#64748b;font-size:12px}
   </div>
   <input id="busca" class="search" placeholder="Buscar entre 32 produtos..." oninput="render()">
 </header>
-
 <div class="banner"><div class="banner-box"><div><b>🔥 Super Ofertas do Dia</b><div style="font-size:12px">Peça online e pague só na entrega!</div></div><span style="font-size:26px">🛍️</span></div></div>
-
 <div class="cats">
   <button class="cat active" onclick="setCat('todos',this)">Todos (32)</button>
   <button class="cat" onclick="setCat('oferta',this)">🔥 Ofertas</button>
@@ -58,12 +55,9 @@ footer{text-align:center;padding:22px 16px;color:#64748b;font-size:12px}
   <button class="cat" onclick="setCat('hortifruti',this)">🍎 Hortifrúti</button>
   <button class="cat" onclick="setCat('limpeza',this)">🧼 Limpeza</button>
 </div>
-
 <div class="grid" id="grid"></div>
 <footer>Mercado Equitice • Segunda a Sábado das 08h às 20h</footer>
-
 <div class="bar" id="bar" onclick="abrir()"><span id="qtd">0 itens</span><span>Ver Carrinho • <span id="tot">R$ 0,00</span></span></div>
-
 <div class="modal" id="modal">
   <div class="box">
     <div style="display:flex;justify-content:space-between;margin-bottom:10px"><h3>Seu Pedido Online</h3><b onclick="fechar()" style="font-size:24px;cursor:pointer">&times;</b></div>
@@ -72,67 +66,60 @@ footer{text-align:center;padding:22px 16px;color:#64748b;font-size:12px}
     <input id="end" class="f" placeholder="Endereço (Rua, Número e Bairro)">
     <input id="obs" class="f" placeholder="Observação (ex: troco p/ 50, carne moída...)">
     <select id="pag" class="f"><option>PIX na entrega</option><option>Cartão na maquininha</option><option>Dinheiro</option></select>
-    <div style="background:#f8fafc;padding:12px;border-radius:10px;font-weight:800;font-size:16px">Total com entrega (R$ 5,00): <span id="totFinal" style="color:#1e3a8a">R$ 0,00</span></div>
+    <div style="background:#f8fafc;padding:12px;border-radius:10px;font-weight:800">Total com entrega (R$ 5,00): <span id="totFinal" style="color:#1e3a8a">R$ 0,00</span></div>
     <button class="wpp" onclick="enviar()">📲 Enviar Pedido no WhatsApp</button>
   </div>
 </div>
-
 <script>
 const ZAP="5515999999999", TAXA=5;
-const itensDB=[
-  ["Arroz Branco Tipo 1","Pacote 5kg",26.90,31.90,"mercearia","🍚","OFERTA"],
-  ["Feijão Carioca Novo","Pacote 1kg",7.49,8.90,"mercearia","🫘","OFERTA"],
+const db=[
+  ["Arroz Branco Tipo 1","Pacote 5kg",26.9,31.9,"mercearia","🍚","OFERTA"],
+  ["Feijão Carioca Novo","Pacote 1kg",7.49,8.9,"mercearia","🫘","OFERTA"],
   ["Óleo de Soja","Garrafa 900ml",6.79,0,"mercearia","🫗",""],
   ["Açúcar Refinado","Pacote 1kg",4.49,0,"mercearia","🧂",""],
-  ["Café Torrado e Moído","Pacote 500g",18.90,21.50,"mercearia","☕","OFERTA"],
+  ["Café Torrado e Moído","Pacote 500g",18.9,21.5,"mercearia","☕","OFERTA"],
   ["Macarrão Espaguete","Pacote 500g",3.99,0,"mercearia","🍝",""],
   ["Molho de Tomate","Sachê 300g",2.29,0,"mercearia","🥫",""],
   ["Leite Integral UHT","Caixa 1 Litro",4.89,0,"mercearia","🥛",""],
-  ["Contra Filé Bovino","Bandeja 1kg",42.90,49.90,"acougue","🥩","OFERTA"],
-  ["Acém Bovino Moído","Bandeja 1kg",29.90,0,"acougue","🍖",""],
-  ["Peito de Frango","Bandeja 1kg",18.90,0,"acougue","🍗",""],
-  ["Coxinha da Asa","Pacote 1kg",14.90,0,"acougue","🍗",""],
-  ["Linguiça Toscana","Pacote 1kg",19.90,23.90,"acougue","🥓","OFERTA"],
-  ["Bisteca Suína","Bandeja 1kg",17.90,0,"acougue","🥩",""],
-  ["Coca-Cola Original","Garrafa 2L",10.50,0,"bebidas","🥤",""],
-  ["Guaraná Antarctica","Garrafa 2L",8.90,0,"bebidas","🥤",""],
-  ["Cerveja Pilsen Lata","Fardo 12x350ml",38.00,43.00,"bebidas","🍺","OFERTA"],
-  ["Suco de Laranja Natural","Garrafa 1L",9.90,0,"bebidas","🧃",""],
-  ["Água Mineral Galão","20L (Líquido)",12.00,0,"bebidas","💧",""],
-  ["Pão Francês Fresquinho","Pacote 500g",7.50,0,"padaria","🥖",""],
-  ["Pão de Forma Tradicional","Pacote 400g",6.90,0,"padaria","🍞",""],
-  ["Mussarela Fatiada","Bandeja 200g",9.80,0,"padaria","🧀",""],
-  ["Presunto Cozido Fatiado","Bandeja 200g",6.50,0,"padaria","🥓",""],
-  ["Ovos Brancos Grandes","Cartela 12 un",11.90,0,"padaria","🥚",""],
+  ["Contra Filé Bovino","Bandeja 1kg",42.9,49.9,"acougue","🥩","OFERTA"],
+  ["Acém Bovino Moído","Bandeja 1kg",29.9,0,"acougue","🍖",""],
+  ["Peito de Frango","Bandeja 1kg",18.9,0,"acougue","🍗",""],
+  ["Coxinha da Asa","Pacote 1kg",14.9,0,"acougue","🍗",""],
+  ["Linguiça Toscana","Pacote 1kg",19.9,23.9,"acougue","🥓","OFERTA"],
+  ["Bisteca Suína","Bandeja 1kg",17.9,0,"acougue","🥩",""],
+  ["Coca-Cola Original","Garrafa 2L",10.5,0,"bebidas","🥤",""],
+  ["Guaraná Antarctica","Garrafa 2L",8.9,0,"bebidas","🥤",""],
+  ["Cerveja Pilsen Lata","Fardo 12x350ml",38.0,43.0,"bebidas","🍺","OFERTA"],
+  ["Suco de Laranja","Garrafa 1L",9.9,0,"bebidas","🧃",""],
+  ["Água Mineral Galão","20L (Líquido)",12.0,0,"bebidas","💧",""],
+  ["Pão Francês","Pacote 500g",7.5,0,"padaria","🥖",""],
+  ["Pão de Forma","Pacote 400g",6.9,0,"padaria","🍞",""],
+  ["Mussarela Fatiada","Bandeja 200g",9.8,0,"padaria","🧀",""],
+  ["Presunto Cozido","Bandeja 200g",6.5,0,"padaria","🥓",""],
+  ["Ovos Brancos","Cartela 12 un",11.9,0,"padaria","🥚",""],
   ["Banana Nanica","Dúzia",5.99,0,"hortifruti","🍌",""],
   ["Tomate Italiano","Preço por Kg",6.49,7.99,"hortifruti","🍅","OFERTA"],
   ["Batata Lavada","Preço por Kg",4.99,0,"hortifruti","🥔",""],
   ["Cebola Nacional","Preço por Kg",4.49,0,"hortifruti","🧅",""],
-  ["Sabão em Pó","Caixa 1,6kg",18.50,22.90,"limpeza","🧼","OFERTA"],
+  ["Sabão em Pó","Caixa 1,6kg",18.5,22.9,"limpeza","🧼","OFERTA"],
   ["Detergente Líquido","Frasco 500ml",2.49,0,"limpeza","🧴",""],
-  ["Água Sanitária","Galão 2 Litros",6.90,0,"limpeza","🧪",""],
-  ["Papel Higiênico Folha Dupla","Pacote 12 Rolos",16.90,19.90,"limpeza","🧻","OFERTA"]
+  ["Água Sanitária","Galão 2 Litros",6.9,0,"limpeza","🧪",""],
+  ["Papel Higiênico","Pacote 12 Rolos",16.9,19.9,"limpeza","🧻","OFERTA"]
 ];
-
 let cAtual="todos", cart=[];
 const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function setCat(c,b){cAtual=c;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
 function render(){
-  const t=document.getElementById('busca').value.toLowerCase();
-  const g=document.getElementById('grid'); g.innerHTML='';
-  itensDB.forEach((p,idx)=>{
-    const okC=cAtual==='todos'||(cAtual==='oferta'&&p[6])||p[4]===cAtual;
-    if(okC && p[0].toLowerCase().includes(t)){
-      g.innerHTML+=`<div class="card">${p[6]?`<span class="tag">${p[6]}</span>`:''}<div class="ico">${p[5]}</div><div><div class="name">${p[0]}</div><div class="unit">${p[1]}</div>${p[3]?`<div class="old">${fmt(p[3])}</div>`:''}<div class="price">${fmt(p[2])}</div><button class="btn" onclick="add(${idx})">+ Adicionar</button></div></div>`;
+  const t=document.getElementById('busca').value.toLowerCase(), g=document.getElementById('grid');
+  g.innerHTML='';
+  db.forEach((p,i)=>{
+    if((cAtual==='todos'||(cAtual==='oferta'&&p[6])||p[4]===cAtual)&&p[0].toLowerCase().includes(t)){
+      g.innerHTML+=`<div class="card">${p[6]?`<span class="tag">${p[6]}</span>`:''}<div class="ico">${p[5]}</div><div><div class="name">${p[0]}</div><div class="unit">${p[1]}</div>${p[3]?`<div class="old">${fmt(p[3])}</div>`:''}<div class="price">${fmt(p[2])}</div><button class="btn" onclick="add(${i})">+ Adicionar</button></div></div>`;
     }
   });
 }
-function add(idx){
-  const p=itensDB[idx], i=cart.find(x=>x.n===p[0]);
-  if(i)i.q++; else cart.push({n:p[0],p:p[2],q:1});
-  upd();
-}
-function alt(i,d){cart[i].q+=d;if(cart[i].q<=0)cart.splice(i,1);upd();abrir();}
+function add(i){const p=db[i],x=cart.find(k=>k.n===p[0]);if(x)x.q++;else cart.push({n:p[0],p:p[2],q:1});upd()}
+function alt(i,d){cart[i].q+=d;if(cart[i].q<=0)cart.splice(i,1);upd();abrir()}
 function upd(){
   const q=cart.reduce((s,x)=>s+x.q,0), sub=cart.reduce((s,x)=>s+x.p*x.q,0);
   document.getElementById('bar').style.display=q?'flex':'none';
@@ -143,8 +130,12 @@ function upd(){
 }
 function abrir(){
   if(!cart.length)return;
-  document.getElementById('itens').innerHTML=cart.map((x,i)=>`<div class="item-row"><div><b>${x.n}</b><br><small>${fmt(x.p*x.q)}</small></div><div style="display:flex;gap:8px;align-items:center"><button class="qbtn" onclick="alt(${i},-1)">-</button><b>${x.q}</b><button class="qbtn" onclick="alt(${i},1)">+</button></div></div>`).join('');
+  document.getElementById('itens').innerHTML=cart.map((x,i)=>`<div class="row"><div><b>${x.n}</b><br><small>${fmt(x.p*x.q)}</small></div><div style="display:flex;gap:8px;align-items:center"><button class="qbtn" onclick="alt(${i},-1)">-</button><b>${x.q}</b><button class="qbtn" onclick="alt(${i},1)">+</button></div></div>`).join('');
   document.getElementById('modal').style.display='flex';
 }
 function fechar(){document.getElementById('modal').style.display='none'}
-
+function enviar(){
+  const n=document.getElementById('nome').value,e=document.getElementById('end').value,o=document.getElementById('obs').value,p=document.getElementById('pag').value;
+  if(!n||!e)return alert('Preencha nome e endereço!');
+  const sub=cart.reduce((s,x)=>s+x.p*x.q,0);
+  let txt=`*NOVO PEDIDO - MERCADO EQUITICE*\n*Cliente:* ${n}\n*End:* ${e}\n*Pag:* ${p}\n`;
