@@ -1,188 +1,189 @@
-  "<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VÉRTICE STORE | Catálogo Oficial</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #f8f9fa;
-            --card-bg: #ffffff;
-            --primary: #111111;
-            --accent: #c59d5f;
-            --text-main: #1a1a1a;
-            --text-muted: #6c757d;
-            --border: #e9ecef;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 95px; }
-        header {
-            background-color: var(--primary); color: #fff; padding: 18px 20px;
-            position: sticky; top: 0; z-index: 100; display: flex;
-            justify-content: space-between; align-items: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-        .brand { font-size: 1.3rem; font-weight: 800; letter-spacing: 2px; }
-        .brand span { color: var(--accent); }
-        .cart-btn {
-            background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
-            color: #fff; padding: 8px 14px; border-radius: 30px; font-weight: 600;
-            font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 6px;
-        }
-        .hero {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-            color: #fff; padding: 28px 20px; text-align: center;
-        }
-        .hero-tag {
-            background-color: var(--accent); color: #111; font-size: 0.7rem; font-weight: 800;
-            padding: 4px 10px; border-radius: 4px; text-transform: uppercase;
-            letter-spacing: 1px; display: inline-block; margin-bottom: 10px;
-        }
-        .hero h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
-        .hero p { font-size: 0.85rem; color: #cccccc; }
-        .categories {
-            display: flex; gap: 10px; overflow-x: auto; padding: 16px 20px;
-            background: #fff; border-bottom: 1px solid var(--border); scrollbar-width: none;
-        }
-        .categories::-webkit-scrollbar { display: none; }
-        .cat-btn {
-            padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border);
-            background: #fff; color: var(--text-main); font-size: 0.8rem; font-weight: 600;
-            white-space: nowrap; cursor: pointer; transition: all 0.2s;
-        }
-        .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-        .container { padding: 16px; max-width: 900px; margin: 0 auto; }
-        .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-        .product-card {
-            background: var(--card-bg); border-radius: 12px; overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.04); border: 1px solid var(--border);
-            display: flex; flex-direction: column; justify-content: space-between;
-        }
-        .product-img { width: 100%; height: 180px; object-fit: cover; background-color: #eaeaea; }
-        .product-info { padding: 10px; }
-        .product-cat { font-size: 0.65rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
-        .product-title { font-size: 0.85rem; font-weight: 700; margin: 4px 0; color: var(--text-main); }
-        .product-price { font-size: 0.95rem; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
-        .sizes { display: flex; gap: 4px; margin-bottom: 10px; }
-        .size-opt {
-            flex: 1; text-align: center; padding: 4px 0; font-size: 0.7rem; font-weight: 700;
-            border: 1px solid #ddd; border-radius: 6px; cursor: pointer; background: #fff;
-        }
-        .size-opt.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
-        .add-btn {
-            width: 100%; padding: 9px; background-color: var(--primary); color: #fff;
-            border: none; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
-        }
-        .cart-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200;
-            display: none; justify-content: flex-end;
-        }
-        .cart-drawer {
-            background: #fff; width: 100%; max-width: 400px; height: 100%;
-            display: flex; flex-direction: column; padding: 20px;
-        }
-        .cart-header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding-bottom: 15px; border-bottom: 1px solid var(--border);
-        }
-        .close-cart { background: none; border: none; font-size: 1.6rem; cursor: pointer; }
-        .cart-items { flex: 1; overflow-y: auto; padding: 15px 0; }
-        .cart-item {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 10px 0; border-bottom: 1px solid var(--border);
-        }
-        .cart-item-info h4 { font-size: 0.85rem; }
-        .cart-item-info p { font-size: 0.75rem; color: var(--text-muted); }
-        .remove-btn { color: #dc3545; background: none; border: none; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
-        .checkout-form { border-top: 1px solid var(--border); padding-top: 15px; }
-        .form-group { margin-bottom: 10px; }
-        .form-group input, .form-group select {
-            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 0.85rem;
-        }
-        .cart-total { display: flex; justify-content: space-between; font-size: 1rem; font-weight: 800; margin: 12px 0; }
-        .whatsapp-btn {
-            width: 100%; padding: 14px; background-color: #25D366; color: #fff;
-            border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 800;
-            cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;
-        }
-        .bottom-bar {
-            position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%);
-            width: 92%; max-width: 500px; background: var(--primary); color: #fff;
-            padding: 14px 20px; border-radius: 14px; display: flex;
-            justify-content: space-between; align-items: center;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.25); cursor: pointer; z-index: 90;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VÉRTICE STORE</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+  body { background: #f4f4f6; color: #111; padding-bottom: 85px; }
+  header { background: #111; color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+  .brand { font-size: 20px; font-weight: 800; letter-spacing: 2px; }
+  .brand span { color: #c59d5f; }
+  .bag-pill { background: #222; border: 1px solid #444; padding: 7px 14px; border-radius: 20px; font-size: 13px; color: #fff; cursor: pointer; }
+  .hero { background: #1c1c1e; color: #fff; text-align: center; padding: 24px 16px; }
+  .tag { background: #c59d5f; color: #111; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 4px; display: inline-block; margin-bottom: 8px; }
+  .hero h1 { font-size: 20px; margin-bottom: 4px; }
+  .hero p { font-size: 13px; color: #bbb; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; max-width: 800px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e5e5e5; display: flex; flex-direction: column; justify-content: space-between; }
+  .card img { width: 100%; height: 170px; object-fit: cover; background: #ddd; }
+  .info { padding: 10px; }
+  .cat { font-size: 10px; color: #777; font-weight: 700; text-transform: uppercase; }
+  .title { font-size: 14px; font-weight: 700; margin: 4px 0; }
+  .price { font-size: 15px; font-weight: 800; color: #111; margin-bottom: 8px; }
+  select { width: 100%; padding: 6px; margin-bottom: 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 12px; font-weight: 700; background: #fff; }
+  .btn { width: 100%; padding: 10px; background: #111; color: #fff; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .bottom-bar { position: fixed; bottom: 12px; left: 4%; width: 92%; background: #111; color: #fff; padding: 14px 18px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.3); cursor: pointer; z-index: 20; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 30; justify-content: center; align-items: flex-end; }
+  .modal-box { background: #fff; width: 100%; max-width: 480px; border-radius: 16px 16px 0 0; padding: 20px; max-height: 85vh; overflow-y: auto; }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+  .item-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+  .del { color: red; font-weight: 700; border: none; background: none; cursor: pointer; }
+  .field { width: 100%; padding: 10px; margin-top: 8px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+  .whats-btn { width: 100%; padding: 14px; background: #25D366; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 800; margin-top: 12px; cursor: pointer; }
+</style>
 </head>
 <body>
 
-    <header>
-        <div class="brand">VÉRTICE<span>.</span></div>
-        <button class="cart-btn" onclick="toggleCart()">
-            🛍️ Sacola (<span id="header-count">0</span>)
-        </button>
-    </header>
+<header>
+  <div class="brand">VÉRTICE<span>.</span></div>
+  <button class="bag-pill" onclick="abrirSacola()">🛍️ Sacola (<span id="qtdTop">0</span>)</button>
+</header>
 
-    <section class="hero">
-        <div class="hero-tag">Nova Coleção 2026</div>
-        <h1>ESTILO QUE MARCA PRESENÇA</h1>
-        <p>Entrega rápida via motoboy em toda a cidade</p>
-    </section>
+<div class="hero">
+  <div class="tag">NOVA COLEÇÃO 2026</div>
+  <h1>ESTILO QUE MARCA PRESENÇA</h1>
+  <p>Entrega rápida via motoboy em toda a cidade</p>
+</div>
 
-    <div class="categories">
-        <button class="cat-btn active" onclick="filterProducts('Todos', this)">Todos</button>
-        <button class="cat-btn" onclick="filterProducts('Camisetas', this)">Camisetas</button>
-        <button class="cat-btn" onclick="filterProducts('Calças', this)">Calças & Bermudas</button>
-        <button class="cat-btn" onclick="filterProducts('Conjuntos', this)">Conjuntos</button>
-        <button class="cat-btn" onclick="filterProducts('Acessórios', this)">Acessórios</button>
+<div class="grid">
+  <div class="card">
+    <img src="https://unsplash.com" alt="Camiseta">
+    <div class="info">
+      <div class="cat">Camisetas</div>
+      <div class="title">Camiseta Oversized Preta</div>
+      <div class="price">R$ 89,90</div>
+      <select id="tam1"><option>Tamanho: P</option><option selected>Tamanho: M</option><option>Tamanho: G</option><option>Tamanho: GG</option></select>
+      <button class="btn" onclick="add('Camiseta Oversized Preta', 89.90, 'tam1')">+ Adicionar</button>
     </div>
+  </div>
 
-    <div class="container">
-        <div class="products-grid" id="products-grid"></div>
+  <div class="card">
+    <img src="https://unsplash.com" alt="Calça">
+    <div class="info">
+      <div class="cat">Calças</div>
+      <div class="title">Calça Cargo Street</div>
+      <div class="price">R$ 159,90</div>
+      <select id="tam2"><option>Tamanho: 38</option><option selected>Tamanho: 40</option><option>Tamanho: 42</option><option>Tamanho: 44</option></select>
+      <button class="btn" onclick="add('Calça Cargo Street', 159.90, 'tam2')">+ Adicionar</button>
     </div>
+  </div>
 
-    <div class="bottom-bar" onclick="toggleCart()">
-        <span><strong id="bar-count">0 peças</strong> na sacola</span>
-        <span>Ver Sacola • R$ <strong id="bar-total">0,00</strong></span>
+  <div class="card">
+    <img src="https://unsplash.com" alt="Moletom">
+    <div class="info">
+      <div class="cat">Conjuntos</div>
+      <div class="title">Moletom Premium Capuz</div>
+      <div class="price">R$ 199,90</div>
+      <select id="tam3"><option>Tamanho: P</option><option selected>Tamanho: M</option><option>Tamanho: G</option></select>
+      <button class="btn" onclick="add('Moletom Premium Capuz', 199.90, 'tam3')">+ Adicionar</button>
     </div>
+  </div>
 
-    <div class="cart-overlay" id="cart-overlay">
-        <div class="cart-drawer">
-            <div class="cart-header">
-                <h3>Sua Sacola</h3>
-                <button class="close-cart" onclick="toggleCart()">×</button>
-            </div>
-            <div class="cart-items" id="cart-items"></div>
-            <div class="checkout-form">
-                <div class="form-group">
-                    <input type="text" id="client-name" placeholder="Seu nome completo">
-                </div>
-                <div class="form-group">
-                    <input type="text" id="client-address" placeholder="Endereço (Rua, Nº, Bairro)">
-                </div>
-                <div class="form-group">
-                    <select id="payment-method">
-                        <option value="Pix">Pagamento via Pix</option>
-                        <option value="Cartão na Entrega">Cartão (Maquininha na Entrega)</option>
-                        <option value="Dinheiro">Dinheiro</option>
-                    </select>
-                </div>
-                <div class="cart-total">
-                    <span>Total (+ Frete R$ 10):</span>
-                    <span>R$ <span id="drawer-total">0,00</span></span>
-                </div>
-                <button class="whatsapp-btn" onclick="sendOrder()">
-                    Finalizar Pedido no WhatsApp
-                </button>
-            </div>
-        </div>
+  <div class="card">
+    <img src="https://unsplash.com" alt="Camiseta Branca">
+    <div class="info">
+      <div class="cat">Camisetas</div>
+      <div class="title">Camiseta Básica Algodão</div>
+      <div class="price">R$ 69,90</div>
+      <select id="tam4"><option>Tamanho: P</option><option selected>Tamanho: M</option><option>Tamanho: G</option><option>Tamanho: GG</option></select>
+      <button class="btn" onclick="add('Camiseta Básica Algodão', 69.90, 'tam4')">+ Adicionar</button>
     </div>
+  </div>
 
-    <script>
-        const STORE_WHATSAPP = "5515999999999";
-        const DELIVERY_FEE = 10.00;
+  <div class="card">
+    <img src="https://unsplash.com" alt="Bermuda">
+    <div class="info">
+      <div class="cat">Bermudas</div>
+      <div class="title">Bermuda Sarja Chino</div>
+      <div class="price">R$ 109,90</div>
+      <select id="tam5"><option>Tamanho: 38</option><option selected>Tamanho: 40</option><option>Tamanho: 42</option></select>
+      <button class="btn" onclick="add('Bermuda Sarja Chino', 109.90, 'tam5')">+ Adicionar</button>
+    </div>
+  </div>
 
-        const products = [
-            { id: 1, name: "Camiseta Oversized Preta", category: "Camisetas", price: 89.90, img: "https://unsplash.com", sizes: ["P", "M", "G", "GG"] },
-            { id: 2, name: "Calça Cargo Street", category: "Calças", price: 159.90, img: "https://unsplash.com", sizes: ["38", "40", "42", "44"] },
+  <div class="card">
+    <img src="https://unsplash.com" alt="Boné">
+    <div class="info">
+      <div class="cat">Acessórios</div>
+      <div class="title">Boné Aba Curva Minimal</div>
+      <div class="price">R$ 59,90</div>
+      <select id="tam6"><option selected>Tamanho: Único</option></select>
+      <button class="btn" onclick="add('Boné Aba Curva Minimal', 59.90, 'tam6')">+ Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-bar" onclick="abrirSacola()">
+  <span><strong id="qtdBar">0 peças</strong> na sacola</span>
+  <span>Ver Sacola • R$ <strong id="totalBar">0,00</strong></span>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h3>Sua Sacola</h3>
+      <button onclick="fecharSacola()" style="border:none;background:none;font-size:22px;">✕</button>
+    </div>
+    <div id="lista"></div>
+    <p style="margin-top:10px;font-weight:800;">Total (+ R$ 10,00 Entrega): R$ <span id="totalModal">0,00</span></p>
+    <input class="field" id="nome" placeholder="Seu nome">
+    <input class="field" id="endereco" placeholder="Endereço completo para entrega">
+    <select class="field" id="pag">
+      <option>Pix</option>
+      <option>Cartão na Entrega</option>
+      <option>Dinheiro</option>
+    </select>
+    <button class="whats-btn" onclick="enviarZap()">Enviar Pedido no WhatsApp</button>
+  </div>
+</div>
+
+<script>
+  var zapLoja = "5515999999999";
+  var frete = 10;
+  var sacola = [];
+
+  function add(nome, preco, idTam) {
+    var tam = document.getElementById(idTam).value;
+    sacola.push({ nome: nome, preco: preco, tam: tam });
+    atualizar();
+  }
+
+  function remover(i) {
+    sacola.splice(i, 1);
+    atualizar();
+  }
+
+  function atualizar() {
+    var sub = 0;
+    var html = "";
+    for (var i = 0; i < sacola.length; i++) {
+      sub += sacola[i].preco;
+      html += "<div class='item-row'><span>" + sacola[i].nome + " (" + sacola[i].tam + ") - R$ " + sacola[i].preco.toFixed(2).replace('.', ',') + "</span><button class='del' onclick='remover(" + i + ")'>X</button></div>";
+    }
+    if (sacola.length === 0) html = "<p style='color:#777;'>Sua sacola está vazia.</p>";
+    document.getElementById("lista").innerHTML = html;
+    document.getElementById("qtdTop").innerText = sacola.length;
+    document.getElementById("qtdBar").innerText = sacola.length + " peças";
+    document.getElementById("totalBar").innerText = sub.toFixed(2).replace('.', ',');
+    document.getElementById("totalModal").innerText = (sacola.length > 0 ? sub + frete : 0).toFixed(2).replace('.', ',');
+  }
+
+  function abrirSacola() { document.getElementById("modal").style.display = "flex"; }
+  function fecharSacola() { document.getElementById("modal").style.display = "none"; }
+
+  function enviarZap() {
+    if (sacola.length === 0) return alert("Adicione uma peça primeiro!");
+    var n = document.getElementById("nome").value;
+    var e = document.getElementById("endereco").value;
+    var p = document.getElementById("pag").value;
+    if (!n || !e) return alert("Preencha nome e endereço!");
+    var txt = "NOVO PEDIDO - VÉRTICE\nCliente: " + n + "\nEndereço: " + e + "\nPagamento: " + p + "\n\nItens:\n";
+    var sub = 0;
+    for (var i = 0; i < sacola.length; i++) {
+      txt += "- " + sacola[i].nome + " (" + sacola[i].tam + ") R$ " + sacola[i].preco.toFixed(2) + "\n";
+      sub += sacola[i].preco;
+    }
+    txt += "\nEntrega: R$ 10,00\nTOTAL: R$ " + (sub + frete).toFixed(2);
+    window.open("https://wa.me" + zapLoja + "?text=" + encodeURIComponent(txt), "_blank");
