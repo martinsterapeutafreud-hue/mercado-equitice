@@ -139,3 +139,33 @@ function enviar(){
   if(!n||!e)return alert('Preencha nome e endereço!');
   const sub=cart.reduce((s,x)=>s+x.p*x.q,0);
   let txt=`*NOVO PEDIDO - MERCADO EQUITICE*\n*Cliente:* ${n}\n*End:* ${e}\n*Pag:* ${p}\n`;
+
+function upd(){
+  const q=cart.reduce((s,x)=>s+x.q,0), sub=cart.reduce((s,x)=>s+x.p*x.q,0);
+  document.getElementById('bar').style.display=q?'flex':'none';
+  document.getElementById('qtd').innerText=q+(q===1?' item':' itens');
+  document.getElementById('tot').innerText=fmt(sub);
+  document.getElementById('totFinal').innerText=fmt(sub+TAXA);
+  if(!q)fechar();
+}
+function abrir(){
+  if(!cart.length)return;
+  document.getElementById('itens').innerHTML=cart.map((x,i)=>`<div class="row"><div><b>${x.n}</b><br><small>${fmt(x.p*x.q)}</small></div><div style="display:flex;gap:8px;align-items:center"><button class="qbtn" onclick="alt(${i},-1)">-</button><b>${x.q}</b><button class="qbtn" onclick="alt(${i},1)">+</button></div></div>`).join('');
+  document.getElementById('modal').style.display='flex';
+}
+function fechar(){document.getElementById('modal').style.display='none'}
+function enviar(){
+  const n=document.getElementById('nome').value,e=document.getElementById('end').value,o=document.getElementById('obs').value,p=document.getElementById('pag').value;
+  if(!n||!e)return alert('Preencha nome e endereço!');
+  const sub=cart.reduce((s,x)=>s+x.p*x.q,0);
+  let txt=`*NOVO PEDIDO - MERCADO EQUITICE*\n*Cliente:* ${n}\n*End:* ${e}\n*Pag:* ${p}\n`;
+  if(o)txt+=`*Obs:* ${o}\n`;
+  txt+=`\n*ITENS:*\n`;
+  cart.forEach(x=>txt+=`• ${x.q}x ${x.n} (${fmt(x.p*x.q)})\n`);
+  txt+=`\nEntrega: ${fmt(TAXA)}\n*TOTAL: ${fmt(sub+TAXA)}*`;
+  window.open('https:/'+'/wa.me/'+ZAP+'?text='+encodeURIComponent(txt));
+}
+render();
+</script>
+</body>
+</html>
